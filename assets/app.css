@@ -351,3 +351,66 @@ a{color:var(--green)}
   .res-band{background:#0E2A22!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .plat,.control,.trow,.cols>div,.target-box{box-shadow:none}
 }
+
+/* ═══════════════════════════════════════════════════════════════════════
+   NEON ACCENT LAYER — 2026-12-15 (시그니처 민트 네온)
+   잉크 히어로의 민트 블룸 · 판정 밴드 림라이트 · 플랫폼 타일 호버 글로우 · CTA.
+   본문 대비·레이아웃 불변, prefers-reduced-motion 준수.
+   ═══════════════════════════════════════════════════════════════════════ */
+:root{
+  --neon:#4FD79E; --neon-2:#9DF2CE; --neon-rgb:79,215,158;
+  --neon-line:linear-gradient(90deg,transparent,rgba(var(--neon-rgb),.85),transparent);
+}
+@keyframes neonBreathe{0%,100%{opacity:.72}50%{opacity:1}}
+@keyframes neonTravel{0%{background-position:-120% 0}100%{background-position:220% 0}}
+
+/* 상단 내비 */
+.gnav{border-bottom-color:rgba(var(--neon-rgb),.16)}
+.gnav::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(var(--neon-rgb),.65),transparent);
+  box-shadow:0 0 14px rgba(var(--neon-rgb),.55);pointer-events:none}
+.brand .mark{box-shadow:0 1px 0 rgba(255,255,255,.2) inset,0 8px 18px -10px rgba(0,0,0,.9),
+  0 0 0 1px rgba(var(--neon-rgb),.32),0 0 20px -6px rgba(var(--neon-rgb),.85)}
+
+/* 히어로: 민트 블룸 */
+.hero::before{
+  background-image:
+    radial-gradient(680px 360px at 88% -8%,rgba(var(--neon-rgb),.26),rgba(var(--neon-rgb),0) 70%),
+    radial-gradient(560px 320px at 8% 12%,rgba(20,140,105,.30),rgba(20,140,105,0) 72%),
+    radial-gradient(rgba(255,255,255,.13) 1px,transparent 1px);
+  background-size:auto,auto,22px 22px;
+  opacity:.62;animation:neonBreathe 14s ease-in-out infinite}
+.hero h1 em{text-shadow:0 0 32px rgba(var(--neon-rgb),.4)}
+.hero h1 em::after{box-shadow:0 0 16px 1px rgba(var(--neon-rgb),.55)}
+.eyebrow i{box-shadow:0 0 0 4px rgba(var(--neon-rgb),.16),0 0 14px 2px rgba(var(--neon-rgb),.7)}
+.hv-card{border-color:rgba(var(--neon-rgb),.26);
+  box-shadow:0 40px 80px -40px rgba(0,0,0,.95),0 1px 0 rgba(255,255,255,.1) inset,
+    0 0 0 1px rgba(var(--neon-rgb),.12),0 0 76px -30px rgba(var(--neon-rgb),.8)}
+.hv-bar i{box-shadow:0 0 12px -2px rgba(var(--neon-rgb),.85)}
+.hero-strip{border-top-color:rgba(var(--neon-rgb),.2)}
+
+/* CTA */
+.btn.primary{box-shadow:inset 0 1px 0 rgba(255,255,255,.24),0 0 0 1px rgba(var(--neon-rgb),.34),
+  0 14px 26px -18px rgba(6,20,15,.9),0 0 28px -10px rgba(var(--neon-rgb),.9);
+  transition:box-shadow .22s ease,transform .16s ease,background .16s ease}
+.btn.primary:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.32),0 0 0 1px rgba(var(--neon-rgb),.52),
+  0 18px 30px -18px rgba(6,20,15,.9),0 0 40px -8px rgba(var(--neon-rgb),1)}
+.gnav .btn.primary,.res-foot .btn.primary{box-shadow:inset 0 1px 0 rgba(255,255,255,.45),
+  0 0 0 1px rgba(var(--neon-rgb),.45),0 10px 22px -14px rgba(0,0,0,.8),0 0 26px -8px rgba(var(--neon-rgb),.85)}
+
+/* 판정 밴드 + 플랫폼 타일 */
+.res-band{border-color:rgba(var(--neon-rgb),.26);
+  box-shadow:0 30px 60px -46px rgba(6,18,13,.9),0 0 0 1px rgba(var(--neon-rgb),.10),0 0 80px -34px rgba(var(--neon-rgb),.75)}
+.res-band::after{content:"";position:absolute;left:8%;right:8%;top:0;height:1px;background:var(--neon-line);
+  background-size:220% 100%;box-shadow:0 0 14px rgba(var(--neon-rgb),.8);pointer-events:none;
+  animation:neonTravel 12s linear infinite}
+.res-band .badge{box-shadow:0 0 18px -2px rgba(var(--neon-rgb),.65)}
+.plat:hover{border-color:rgba(var(--neon-rgb),.34);
+  box-shadow:0 2px 4px rgba(11,14,16,.05),0 26px 44px -34px rgba(11,14,16,.6),0 0 34px -18px rgba(var(--neon-rgb),.75)}
+.plat.best{box-shadow:var(--shadow-m),0 0 40px -22px rgba(var(--neon-rgb),.8)}
+
+@media (prefers-reduced-motion:reduce){
+  .hero::before,.res-band::after{animation:none!important}
+  .res-band::after{background-position:50% 0}
+  .btn.primary{transition:none}
+}
