@@ -1,10 +1,10 @@
 # payout. — digital product payout calculator
 
 One page that answers two questions for anyone selling a digital product:
-**what do I actually keep** on Gumroad, Payhip, Ko-fi, Lemon Squeezy and Etsy, and
+**what do I actually keep** on Gumroad, Payhip, Ko-fi and Etsy, and
 **what should I charge** to keep a target amount — plus which plan wins at your monthly volume.
 
-Live: https://hjj33776-lgtm.github.io/payout-compare/
+Live: https://payout.pickteller.com/
 
 ## Why it exists
 
@@ -25,7 +25,7 @@ break-even point for you.
 | Payhip | Pro | 0% | yours | $99 |
 | Ko-fi | Shop | 5% | yours | $0 |
 | Ko-fi | Gold | 0% | yours | $12 |
-| Lemon Squeezy | Store | 5% + $0.50 | included | $0 |
+| Lemon Squeezy (not compared) | Store | 5% + $0.50 | included | $0 |
 | Etsy | digital download | $0.20 + 6.5% | 3% + $0.25 (US) | $0 |
 
 Sources: gumroad.com/pricing · payhip.com/pricing · help.ko-fi.com (fees, Gold) ·
