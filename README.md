@@ -18,7 +18,7 @@ break-even point for you.
 
 | Platform | Plan | Per sale | Processing | Monthly |
 |---|---|---|---|---|
-| Gumroad | direct / profile | 10% + $0.50 | included | $0 |
+| Gumroad | direct / profile | 10% + $0.50 | yours (card/PayPal) | $0 |
 | Gumroad | Discover sale | 30% | included | $0 |
 | Payhip | Free | 5% | yours (Stripe/PayPal) | $0 |
 | Payhip | Plus | 2% | yours | $29 |

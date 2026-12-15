@@ -1,86 +1,99 @@
 /* payout. — digital product payout calculator
-   Fees: read from each platform's own page on 2026-12-15 (see the fee table in index.html).
+   Fee rates read from each platform's own page on 2026-12-15 (see the fee table in index.html).
    No dependencies, no network calls, nothing stored. */
 (function () {
   'use strict';
 
+  /* Card / wallet processing for the platforms that do not include it
+     (Payhip, Ko-fi, Gumroad direct). US published rates:
+     Stripe 2.9% + $0.30 · PayPal 3.49% + $0.49. */
   var PROC = {
     'stripe-us': { pct: 0.029, fixed: 0.30, label: 'Stripe (US)' },
-    'paypal-us': { pct: 0.0349, fixed: 0.49, label: 'PayPal (US)' },
-    'stripe-other': { pct: 0.035, fixed: 0.30, label: 'Stripe (non-US)' }
+    'paypal-us': { pct: 0.0349, fixed: 0.49, label: 'PayPal (US)' }
   };
 
-  /* Etsy processing is set by Etsy by the country of the bank account, not by your processor. */
+  /* Etsy sets its processing rate by the country of the seller's bank account. */
   var ETSY_PROC = { pct: 0.03, fixed: 0.25 };
+  var ETSY_AD_CAP = 100;   /* off-site ads: 12–15% of the order, capped at $100 per order */
 
   var PLATFORMS = [
-    { id: 'gumroad', name: 'Gumroad', sub: '10% + $0.50', pct: 0.10, fixed: 0.50, monthly: 0, proc: false,
-      basis: 'Card processing included. Merchant of record, so sales tax is handled for you.' },
     { id: 'payhip-free', name: 'Payhip Free', sub: '5% + processing', pct: 0.05, fixed: 0, monthly: 0, proc: true,
-      basis: 'The 5% is Payhip’s; Stripe or PayPal takes its own cut on top.' },
+      basis: 'The 5% is Payhip’s; your own Stripe or PayPal fee is charged on top.' },
     { id: 'payhip-plus', name: 'Payhip Plus', sub: '2% + processing', pct: 0.02, fixed: 0, monthly: 29, proc: true,
-      basis: 'Lower rate for $29 a month. Worth it only above a certain volume — see the monthly view.' },
+      basis: '$29 a month lowers the platform fee to 2%. It only wins above a certain volume — see the monthly view.' },
+    { id: 'payhip-pro', name: 'Payhip Pro', sub: '0% + processing', pct: 0, fixed: 0, monthly: 99, proc: true,
+      basis: '$99 a month removes the platform fee: you pay only your processor.' },
     { id: 'kofi', name: 'Ko-fi Shop', sub: '5% + processing', pct: 0.05, fixed: 0, monthly: 0, proc: true,
-      basis: '5% service fee on shop sales; your own Stripe/PayPal fee applies on top.' },
+      basis: '5% service fee on shop sales; your own Stripe or PayPal fee applies on top.' },
     { id: 'kofi-gold', name: 'Ko-fi Gold', sub: '0% + processing', pct: 0, fixed: 0, monthly: 12, proc: true,
       basis: '$12 a month removes the 5% service fee. Processing still applies.' },
-    { id: 'lemon', name: 'Lemon Squeezy', sub: '5% + $0.50', pct: 0.05, fixed: 0.50, monthly: 0, proc: false,
-      basis: 'Processing included. Merchant of record, so sales tax is handled for you.' },
+    { id: 'gumroad', name: 'Gumroad', sub: '10% + $0.50 + processing', pct: 0.10, fixed: 0.50, monthly: 0, proc: true,
+      basis: 'Gumroad adds card processing (2.9% + $0.30) or PayPal fees on top of its 10% + $0.50. Sales through Gumroad Discover are a flat 30% with processing included, and direct sales drop to 5% + $0.50 once you pass $20,000 in a month.' },
     { id: 'etsy', name: 'Etsy (digital)', sub: '6.5% + $0.20 + processing', pct: 0.065, fixed: 0.20, monthly: 0, proc: true, etsy: true,
-      basis: '$0.20 listing per sale, 6.5% transaction, US processing 3% + $0.25. Off-site ad clicks add 12–15%.' }
+      basis: '$0.20 per listing and at each 4-month renewal (shown per sale here), 6.5% on the order, 3% + $0.25 US processing on the tax-inclusive total. An off-site ad order adds 12–15%, capped at $100 per order.' }
   ];
 
   var $ = function (id) { return document.getElementById(id); };
-  var fmt = function (n) { return n.toLocaleString('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
+  var fmt = function (n) { return (Math.round(n * 100) / 100).toLocaleString('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
   var pctFmt = function (x) { return (Math.round(x * 1000) / 10).toFixed(1).replace(/\.0$/, '') + '%'; };
-  var round2 = function (n) { return Math.round(n * 100) / 100; };
+  var r2 = function (n) { return Math.round(n * 100) / 100; };
+  var ceil2 = function (n) { return Math.ceil(n * 100) / 100; };
 
-  function moneyValue(el, allowDecimal) {
+  function num(el, decimals) {
     if (!el) return 0;
-    var raw = String(el.value || '').replace(/[^0-9.]/g, '');
-    if (!allowDecimal) raw = raw.replace(/\./g, '');
-    var parts = raw.split('.');
-    if (parts.length > 2) raw = parts[0] + '.' + parts.slice(1).join('');
+    var raw = String(el.value || '').replace(decimals ? /[^0-9.]/g : /[^0-9]/g, '');
     var v = parseFloat(raw);
     if (!isFinite(v) || v < 0) return 0;
     return Math.min(v, 1000000);
   }
 
   function state() {
-    var proc = PROC[$('proc') ? $('proc').value : 'stripe-us'] || PROC['stripe-us'];
     return {
-      price: moneyValue($('price'), true),
-      units: Math.round(moneyValue($('units'), false)),
-      proc: proc,
+      price: num($('price'), true),
+      units: Math.round(num($('units'), false)),
+      proc: PROC[$('proc') ? $('proc').value : 'stripe-us'] || PROC['stripe-us'],
       offsite: parseFloat($('offsite') ? $('offsite').value : '0') || 0
     };
   }
 
-  /* Fee lines for one platform at one price. */
+  function procRate(p, s) { return p.etsy ? ETSY_PROC : s.proc; }
+
+  /* Every fee line, rounded to cents first, so the lines always add up to the total. */
   function feesFor(p, price, s) {
     var lines = [];
-    var platformFee = price * p.pct + p.fixed;
-    if (p.pct) lines.push([p.pct * 100 + '% platform fee', price * p.pct]);
-    if (p.etsy && p.fixed) lines.push(['$0.20 listing fee', p.fixed]);
-    else if (!p.etsy && p.fixed) lines.push(['Fixed fee', p.fixed]);
+    if (p.pct) lines.push([pctFmt(p.pct) + ' platform fee', r2(price * p.pct)]);
+    if (p.fixed) lines.push([p.etsy ? '$0.20 listing / renewal' : 'Fixed fee', r2(p.fixed)]);
     if (p.proc) {
-      var pr = p.etsy ? ETSY_PROC : s.proc;
-      var pf = price * pr.pct + pr.fixed;
-      lines.push([(p.etsy ? 'Etsy processing' : pr.label) + ' ' + pctFmt(pr.pct) + ' + ' + fmt(pr.fixed), pf]);
-      platformFee = price * p.pct + p.fixed;
-    } else {
-      lines.push(['Card processing', 0, 'included']);
+      var pr = procRate(p, s);
+      lines.push([(p.etsy ? 'Etsy processing' : pr.label) + ' ' + pctFmt(pr.pct) + ' + ' + fmt(pr.fixed), r2(price * pr.pct + pr.fixed)]);
     }
-    if (p.etsy && s.offsite > 0) lines.push(['Off-site ad (' + pctFmt(s.offsite) + ')', price * s.offsite]);
-    var total = lines.reduce(function (sum, l) { return sum + (l[1] || 0); }, 0);
-    return { lines: lines, total: total, keep: price - total, eff: price > 0 ? total / price : 0 };
+    if (p.etsy && s.offsite > 0) {
+      var ad = price * s.offsite;
+      var adShown = Math.min(ad, ETSY_AD_CAP);
+      lines.push(['Off-site ad ' + pctFmt(s.offsite) + (ad > ETSY_AD_CAP ? ' (capped at $100)' : ''), r2(adShown)]);
+    }
+    var total = r2(lines.reduce(function (sum, l) { return sum + l[1]; }, 0));
+    var net = r2(price - total);
+    return { lines: lines, total: total, net: net, eff: price > 0 ? total / price : 0 };
   }
 
+  /* Price that leaves `target` after fees. Ad fees are capped, so solve twice. */
   function priceToKeep(p, target, s) {
-    var a = p.pct + (p.proc ? (p.etsy ? ETSY_PROC.pct : s.proc.pct) : 0) + (p.etsy ? s.offsite : 0);
-    var b = p.fixed + (p.proc ? (p.etsy ? ETSY_PROC.fixed : s.proc.fixed) : 0);
+    var a = p.pct + (p.proc ? procRate(p, s).pct : 0);
+    var b = p.fixed + (p.proc ? procRate(p, s).fixed : 0);
+    if (p.etsy) a += s.offsite;
     if (a >= 1) return 0;
-    return (target + b) / (1 - a);
+    var price = (target + b) / (1 - a);
+    if (p.etsy && s.offsite > 0 && price * s.offsite > ETSY_AD_CAP) {
+      price = (target + b + ETSY_AD_CAP) / (1 - (a - s.offsite));
+    }
+    return price;
+  }
+
+  function esc(t) {
+    return String(t).replace(/[&<>"]/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+    });
   }
 
   function render() {
@@ -88,12 +101,11 @@
     var price = s.price;
     var rows = PLATFORMS.map(function (p) {
       var f = feesFor(p, price, s);
-      return { p: p, f: f, keep: f.keep, eff: f.eff, monthly: s.units * f.keep - p.monthly };
+      return { p: p, f: f, net: f.net, eff: f.eff, monthly: r2(s.units * f.net - p.monthly) };
     });
-    var sorted = rows.slice().sort(function (a, b) { return b.keep - a.keep; });
-    var best = sorted[0], worst = sorted[sorted.length - 1];
+    var sorted = rows.slice().sort(function (a, b) { return b.net - a.net; });
+    var best = sorted[0], second = sorted[1], worst = sorted[sorted.length - 1];
 
-    /* badge + verdict */
     var badge = $('modeBadge');
     if (badge) badge.textContent = price > 0 ? 'per ' + fmt(price) + ' sale' : 'type a price';
 
@@ -102,28 +114,28 @@
       if (!price) {
         verdict.innerHTML = 'Enter a list price to see what each platform pays you.';
       } else {
-        var gap = best.keep - worst.keep;
-        verdict.innerHTML = 'At <b>' + fmt(price) + '</b>, <b>' + esc(best.p.name) + '</b> pays you the most per sale: <b>' + fmt(best.keep) +
-          '</b>, ' + fmt(gap) + ' more than ' + esc(worst.p.name) + ' (' + fmt(worst.keep) + ').' +
-          (best.p.monthly ? ' It carries a ' + fmt(best.p.monthly) + '/month plan fee, so check the monthly view before switching.' : '');
+        var tie = second && Math.abs(second.net - best.net) < 0.005;
+        verdict.innerHTML = 'At <b>' + fmt(price) + '</b>, ' +
+          (tie ? '<b>' + esc(best.p.name) + '</b> and <b>' + esc(second.p.name) + '</b> tie' : '<b>' + esc(best.p.name) + '</b> pays you the most') +
+          ' per sale: <b>' + fmt(best.net) + '</b>, ' + fmt(best.net - worst.net) + ' more than ' + esc(worst.p.name) + ' (' + fmt(worst.net) + ').' +
+          (best.p.monthly ? ' ' + esc(best.p.name) + ' carries a ' + fmt(best.p.monthly) + '/month plan fee, so the monthly view decides whether it really wins.' : '');
       }
     }
 
-    /* platform cards, cheapest first */
     var box = $('plats');
     if (box) {
       box.innerHTML = sorted.map(function (r) {
-        var isBest = r === best && price > 0;
+        var isBest = price > 0 && Math.abs(r.net - best.net) < 0.005;
         var feeRows = r.f.lines.map(function (l) {
-          return '<div class="fr"><span>' + esc(l[0]) + '</span><b>' + (l[2] ? l[2] : '−' + fmt(l[1])) + '</b></div>';
+          return '<div class="fr"><span>' + esc(l[0]) + '</span><b>−' + fmt(l[1]) + '</b></div>';
         }).join('');
         return '<article class="plat' + (isBest ? ' best' : '') + '" data-id="' + r.p.id + '">' +
-          '<h3>' + esc(r.p.name) + '<span class="eff">' + pctFmt(r.eff) + '</span></h3>' +
-          '<div class="net">' + (price ? fmt(r.keep) : '—') + '</div>' +
-          '<div class="eff">' + esc(r.p.sub) + '</div>' +
-          '<div class="bar"><span style="width:' + Math.max(2, Math.min(100, r.keep / (price || 1) * 100)) + '%"></span></div>' +
+          '<h3>' + esc(r.p.name) + '<span class="eff">' + (price ? pctFmt(r.eff) : '') + '</span></h3>' +
+          '<div class="net">' + (price ? fmt(r.net) : '—') + '</div>' +
+          '<div class="eff">' + esc(r.p.sub) + (r.p.monthly ? ' · ' + fmt(r.p.monthly) + '/mo' : '') + '</div>' +
+          '<div class="bar"><span style="width:' + Math.max(2, Math.min(100, (price ? r.net / price : 0) * 100)) + '%"></span></div>' +
           '<button type="button" class="more" data-more="1">fees ' + (price ? '−' + fmt(r.f.total) : '') + '</button>' +
-          '<div class="brk">' + feeRows + '<div class="fr tot"><span>You keep</span><b>' + (price ? fmt(r.keep) : '—') + '</b></div>' +
+          '<div class="brk">' + feeRows + '<div class="fr tot"><span>Net before income tax</span><b>' + (price ? fmt(r.net) : '—') + '</b></div>' +
             '<p class="micro">' + esc(r.p.basis) + '</p></div>' +
           '</article>';
       }).join('');
@@ -131,29 +143,25 @@
         btn.addEventListener('click', function () {
           var card = btn.closest('.plat');
           var open = card.classList.toggle('open');
-          btn.textContent = (open ? 'hide' : 'fees ' + (price ? '−' + fmt(rows.filter(function (r) {
-            return r.p.id === card.getAttribute('data-id');
-          })[0].f.total) : ''));
+          var row = rows.filter(function (r) { return r.p.id === card.getAttribute('data-id'); })[0];
+          btn.textContent = open ? 'hide fees' : 'fees ' + (price ? '−' + fmt(row.f.total) : '');
         });
       });
     }
 
     /* target payout */
-    var tEl = $('targetKeep');
-    var target = tEl ? moneyValue(tEl, true) : 0;
+    var target = num($('targetKeep'), true);
     var tList = $('targetList');
     if (tList) {
       if (!target) {
         tList.innerHTML = '<p class="micro">Type how much you want to keep per sale.</p>';
       } else {
-        var tRows = PLATFORMS.map(function (p) {
-          var asked = priceToKeep(p, target, s);
-          return { p: p, asked: asked };
-        }).sort(function (a, b) { return a.asked - b.asked; });
+        var tRows = PLATFORMS.map(function (p) { return { p: p, asked: priceToKeep(p, target, s) }; })
+          .sort(function (a, b) { return a.asked - b.asked; });
         tList.innerHTML = tRows.map(function (r, i) {
           return '<div class="trow"><span class="nm">' + esc(r.p.name) +
-            '<small>' + esc(r.p.sub) + ' · you keep ' + fmt(target) + '</small></span>' +
-            '<span class="pr">' + fmt(Math.ceil(r.asked * 100) / 100) + (i === 0 ? '<small>cheapest price</small>' : '<small>&nbsp;</small>') + '</span></div>';
+            '<small>' + esc(r.p.sub) + (r.p.monthly ? ' · ' + fmt(r.p.monthly) + '/mo' : '') + '</small></span>' +
+            '<span class="pr">' + fmt(ceil2(r.asked)) + (i === 0 ? '<small>lowest price</small>' : '<small>&nbsp;</small>') + '</span></div>';
         }).join('');
       }
     }
@@ -162,19 +170,18 @@
     var lead = $('monthlyLead');
     if (lead) {
       lead.innerHTML = s.units && price
-        ? 'At <b>' + s.units + ' sales a month</b> of <b>' + fmt(price) + '</b>, a paid plan has to beat its own monthly fee:'
+        ? 'At <b>' + s.units + ' sales a month</b> of <b>' + fmt(price) + '</b> (' + fmt(s.units * price) + '), a paid plan has to earn back its own monthly fee:'
         : 'Add a price and a monthly sales number to compare plans over a month.';
     }
     var tbody = $('monthlyTable') ? $('monthlyTable').querySelector('tbody') : null;
     if (tbody) {
       var mRows = rows.slice().sort(function (a, b) { return b.monthly - a.monthly; });
       var mBest = mRows[0];
-      var totalSales = s.units * price;
       tbody.innerHTML = mRows.map(function (r) {
-        var feesTotal = s.units * r.f.total + r.p.monthly;
+        var feesTotal = s.units ? r2(s.units * r.f.total + r.p.monthly) : 0;
         return '<tr' + (r === mBest && s.units > 0 ? ' class="win"' : '') + '>' +
           '<td>' + esc(r.p.name) + '</td>' +
-          '<td>' + (price ? fmt(r.keep) : '—') + '</td>' +
+          '<td>' + (price ? fmt(r.net) : '—') + '</td>' +
           '<td>' + (s.units ? fmt(feesTotal) + (r.p.monthly ? ' <small>(incl. ' + fmt(r.p.monthly) + ' plan)</small>' : '') : '—') + '</td>' +
           '<td>' + (s.units && price ? fmt(r.monthly) : '—') + '</td></tr>';
       }).join('');
@@ -183,11 +190,13 @@
       if (be) {
         if (price > 0) {
           var plusUnits = Math.ceil(29 / (0.03 * price));
+          var proUnits = Math.ceil(99 / (0.05 * price));
           var goldUnits = Math.ceil(12 / (0.05 * price));
-          be.innerHTML = 'Plan maths at this price: <b>Payhip Plus</b> ($29) beats Payhip Free once you pass <b>' + plusUnits +
-            ' sales a month</b> (' + fmt(plusUnits * price) + ' in sales). <b>Ko-fi Gold</b> ($12) beats Ko-fi Shop past <b>' +
-            goldUnits + ' sales a month</b> (' + fmt(goldUnits * price) + ' in sales).' +
-            (s.units ? ' At your ' + s.units + ' sales (' + fmt(totalSales) + '), the winner is <b>' + esc(mBest.p.name) + '</b> with ' + fmt(mBest.monthly) + ' kept.' : '');
+          be.innerHTML = 'Plan maths at this price: <b>Payhip Plus</b> ($29, 2% instead of 5%) is ahead from <b>' + plusUnits +
+            ' sales a month</b> (' + fmt(plusUnits * price) + ' in sales); <b>Payhip Pro</b> ($99, 0%) from <b>' + proUnits +
+            ' sales</b> (' + fmt(proUnits * price) + '); <b>Ko-fi Gold</b> ($12, 0% instead of 5%) from <b>' + goldUnits +
+            ' sales</b> (' + fmt(goldUnits * price) + '). One sale fewer and the free plan keeps you ahead.' +
+            (s.units ? ' At your ' + s.units + ' sales a month the winner is <b>' + esc(mBest.p.name) + '</b>, keeping ' + fmt(mBest.monthly) + '.' : '');
         } else {
           be.textContent = 'Enter a price to see when the paid plans pay off.';
         }
@@ -195,22 +204,15 @@
     }
   }
 
-  function esc(s) {
-    return String(s).replace(/[&<>"]/g, function (c) {
-      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
-    });
-  }
-
-  /* ---------- input wiring ---------- */
   function cleanMoney(id, decimals) {
     var el = $(id);
     if (!el) return;
     el.addEventListener('input', function () {
       var v = el.value.replace(decimals ? /[^0-9.]/g : /[^0-9]/g, '');
       if (decimals) {
-        var p = v.split('.');
-        if (p.length > 2) v = p[0] + '.' + p.slice(1).join('');
-        if (p[1] && p[1].length > 2) v = p[0] + '.' + p[1].slice(0, 2);
+        var parts = v.split('.');
+        if (parts.length > 2) v = parts[0] + '.' + parts.slice(1).join('');
+        if (parts[1] && parts[1].length > 2) v = parts[0] + '.' + parts[1].slice(0, 2);
       }
       if (v !== el.value) el.value = v;
       render();
@@ -219,19 +221,16 @@
 
   function shareURL() {
     var s = state();
-    var q = new URLSearchParams({
-      price: String(s.price), proc: $('proc').value, units: String(s.units), offsite: String(s.offsite)
-    });
+    var q = new URLSearchParams({ price: String(s.price), proc: $('proc').value, units: String(s.units), offsite: String(s.offsite) });
     return location.origin + location.pathname + '?' + q.toString();
   }
 
   function loadQuery() {
     if (!location.search) return;
     var q = new URLSearchParams(location.search);
-    if (q.has('price') && $('price')) $('price').value = q.get('price');
-    if (q.has('units') && $('units')) $('units').value = q.get('units');
-    if (q.has('proc') && $('proc')) $('proc').value = q.get('proc');
-    if (q.has('offsite') && $('offsite')) $('offsite').value = q.get('offsite');
+    [['price', 'price'], ['units', 'units'], ['proc', 'proc'], ['offsite', 'offsite']].forEach(function (pair) {
+      if (q.has(pair[0]) && $(pair[1])) $(pair[1]).value = q.get(pair[0]);
+    });
   }
 
   var booted = false;
