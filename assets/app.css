@@ -280,7 +280,7 @@ a{color:var(--green)}
 .labs i{font-style:normal;font-size:12.2px;color:#8B999F}
 .foot-legal{margin:0;font-size:12px;line-height:1.7;color:#8B999F;max-width:34em;text-align:right}
 .foot-legal b{color:#fff}
-.pf-family{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.pf-family{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px}
 .pf-tool{display:flex;flex-direction:column;align-items:flex-start;gap:11px;padding:15px;border-radius:15px;
   background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);text-decoration:none;color:#D3DDE0;transition:.18s}
 .pf-tool:hover{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.18);transform:translateY(-3px)}
@@ -297,7 +297,7 @@ a{color:var(--green)}
 /* ── responsive ── */
 @media (max-width:1080px){
   .control-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .pf-family{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .pf-family{grid-template-columns:repeat(4,minmax(0,1fr))}
   .foot-legal{text-align:left}
 }
 @media (max-width:980px){
@@ -413,4 +413,9 @@ a{color:var(--green)}
   .hero::before,.res-band::after{animation:none!important}
   .res-band::after{background-position:50% 0}
   .btn.primary{transition:none}
+}
+
+@supports (display:grid){
+  .pf-family>.pf-tool:last-child:nth-child(odd){grid-column:1/-1}
+  .pf-family>.pf-tool:last-child:nth-child(odd) .pf-txt{flex-direction:row;align-items:center;gap:9px;flex-wrap:wrap}
 }
