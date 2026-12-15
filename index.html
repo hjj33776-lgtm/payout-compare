@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Digital Product Payout Calculator 2026 — Gumroad vs Payhip vs Ko-fi vs Lemon Squeezy vs Etsy</title>
+<meta name="description" content="Type a price and see what actually lands in your account on Gumroad, Payhip, Ko-fi, Lemon Squeezy and Etsy. Every fee shown line by line, the price that nets you your target, and which platform is cheapest at your monthly volume. Fees checked December 2026.">
+<link rel="canonical" href="https://hjj33776-lgtm.github.io/payout-compare/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="What you actually keep selling a digital product — 2026 fee comparison">
+<meta property="og:description" content="Gumroad, Payhip, Ko-fi, Lemon Squeezy and Etsy side by side: fees per sale, price to hit your target payout, and which is cheapest at your volume.">
+<meta property="og:url" content="https://hjj33776-lgtm.github.io/payout-compare/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Digital product payout calculator — 2026">
+<meta name="twitter:description" content="See what you keep on 5 platforms, line by line. Free, no signup, nothing sent to a server.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23191b1f'/%3E%3Ctext x='16' y='23' font-size='18' font-family='system-ui' font-weight='700' fill='%23fff' text-anchor='middle'%3EK%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/app.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Digital Product Payout Calculator",
+  "url": "https://hjj33776-lgtm.github.io/payout-compare/",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Any",
+  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+  "description": "Compares platform fees and net payout on Gumroad, Payhip, Ko-fi, Lemon Squeezy and Etsy for a digital product price, and solves the price needed to hit a target payout."
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#calc">Skip to calculator</a>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="./"><span class="mark">K</span><span class="word">payout<em>.</em></span></a>
+    <nav class="nav">
+      <a href="#calc">Calculator</a>
+      <a href="#target">Target payout</a>
+      <a href="#monthly">Monthly</a>
+      <a href="#fees">Fee sources</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap narrow">
+    <h1>Selling a $19 PDF? Know what lands in your account <span class="hl">before</span> you list it.</h1>
+    <p class="sub">Five platforms, every fee line by line, the price that pays you what you want, and which one is cheapest at your monthly volume. No signup, nothing leaves your browser.</p>
+    <p class="stamp">Fee rates checked <b>15 December 2026</b> · USD · US payment accounts</p>
+  </div>
+</section>
+
+<section class="calc" id="calc">
+  <div class="wrap grid">
+    <form class="panel inputs" id="calcForm" autocomplete="off" novalidate>
+      <h2 class="panel-t">Your sale</h2>
+
+      <label class="fld">
+        <span class="lb">List price (USD)</span>
+        <span class="money"><i>$</i><input id="price" data-money type="text" inputmode="decimal" value="19"></span>
+        <small class="hint">The price a buyer sees. No shipping needed for a digital file.</small>
+      </label>
+
+      <label class="fld">
+        <span class="lb">Payment processor <span class="tag-s">Payhip · Ko-fi only</span></span>
+        <select id="proc">
+          <option value="stripe-us" selected>Stripe, US — 2.9% + $0.30</option>
+          <option value="paypal-us">PayPal, US — 3.49% + $0.49</option>
+          <option value="stripe-other">Stripe, non-US — 3.5% + fixed</option>
+        </select>
+        <small class="hint">Payhip and Ko-fi pay you through your own Stripe or PayPal account, so their fee is added on top of the platform fee. Gumroad and Lemon Squeezy already include processing.</small>
+      </label>
+
+      <label class="fld">
+        <span class="lb">Sales per month <span class="tag-s">optional</span></span>
+        <span class="money plain"><input id="units" data-money type="text" inputmode="numeric" value="20"><i class="suffix">sales</i></span>
+        <small class="hint">Used for the monthly view: it decides whether a paid plan beats a free one.</small>
+      </label>
+
+      <label class="fld">
+        <span class="lb">Etsy off-site ads <span class="tag-s">optional</span></span>
+        <select id="offsite">
+          <option value="0" selected>Not an ad click (organic)</option>
+          <option value="0.15">Ad click — shop under $10k/yr, 15%</option>
+          <option value="0.12">Ad click — shop over $10k/yr, 12%</option>
+        </select>
+        <small class="hint">Etsy charges this on the order total only when a buyer arrives through an Etsy ad.</small>
+      </label>
+
+      <div class="quick">
+        <span class="lb">Try a price</span>
+        <div class="chips">
+          <button type="button" class="chip" data-quick="5">$5</button>
+          <button type="button" class="chip" data-quick="19" data-pressed="true">$19</button>
+          <button type="button" class="chip" data-quick="29">$29</button>
+          <button type="button" class="chip" data-quick="49">$49</button>
+          <button type="button" class="chip" data-quick="99">$99</button>
+        </div>
+      </div>
+    </form>
+
+    <aside class="panel results">
+      <div class="res-head">
+        <h2 class="panel-t">You keep</h2>
+        <span class="badge" id="modeBadge">per $19 sale</span>
+      </div>
+      <p class="res-sub" id="verdict">—</p>
+      <div class="plats" id="plats"></div>
+      <div class="res-foot">
+        <button type="button" class="btn primary block" id="btnShare">Copy this result link</button>
+        <button type="button" class="btn ghost block" id="btnPrint">Print · save PDF</button>
+      </div>
+      <p class="micro tight">Estimates. Fees change and regional rates differ — check each platform's fee page before you rely on a number. Not financial or tax advice.</p>
+    </aside>
+  </div>
+</section>
+
+<section class="target" id="target">
+  <div class="wrap narrow">
+    <h2>Or work backwards: what should I charge?</h2>
+    <p class="lead">Type the amount you want to keep per sale. This is the list price that gets you there on each platform.</p>
+    <label class="fld inline">
+      <span class="lb">I want to keep, per sale</span>
+      <span class="money"><i>$</i><input id="targetKeep" data-money type="text" inputmode="decimal" value="15"></span>
+    </label>
+    <div class="target-list" id="targetList"></div>
+  </div>
+</section>
+
+<section class="monthly" id="monthly">
+  <div class="wrap narrow">
+    <h2>At your monthly volume</h2>
+    <p class="lead" id="monthlyLead">—</p>
+    <div class="table-wrap">
+      <table class="tbl monthly" id="monthlyTable">
+        <thead><tr><th>Platform</th><th>Per sale</th><th>Monthly fees</th><th>You keep / month</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="break" id="breakEven"></p>
+  </div>
+</section>
+
+<section class="notes">
+  <div class="wrap narrow">
+    <h2>What these numbers include — and what they don't</h2>
+    <div class="cols">
+      <div>
+        <h3>Included</h3>
+        <ul>
+          <li><b>Platform fee</b> per sale on each plan (free and paid).</li>
+          <li><b>Payment processing</b> where the platform does not include it (Payhip, Ko-fi, Etsy).</li>
+          <li><b>Fixed fees</b> such as Gumroad's $0.50, Lemon Squeezy's $0.50, Etsy's $0.20 listing.</li>
+          <li><b>Monthly plan cost</b> in the monthly view, so a $29 plan has to earn its keep.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Not included</h3>
+        <ul>
+          <li><b>Currency conversion</b> when your bank account is not in USD.</li>
+          <li><b>Sales tax / VAT</b> — Gumroad, Lemon Squeezy and Etsy act as merchant of record and handle it; on Payhip and Ko-fi you may need to register and remit.</li>
+          <li><b>Refunds, chargebacks, payout fees</b> and regional add-ons (for example Etsy's regulatory operating fee in some countries).</li>
+          <li><b>Income tax</b> on what you keep. That part is yours to plan.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="fees" id="fees">
+  <div class="wrap narrow">
+    <h2>The fee table behind this page</h2>
+    <p class="lead">Every rate below was read from the platform's own page on 15 December 2026. If a platform changes a rate, this table is what has to be corrected first.</p>
+    <div class="table-wrap">
+      <table class="tbl fees">
+        <thead><tr><th>Platform</th><th>Plan</th><th>Per-sale fee</th><th>Processing</th><th>Monthly</th><th>Source</th></tr></thead>
+        <tbody>
+          <tr><td>Gumroad</td><td>Direct / profile link</td><td>10% + $0.50</td><td>included</td><td>$0</td><td><a href="https://gumroad.com/pricing" target="_blank" rel="noopener">gumroad.com/pricing</a></td></tr>
+          <tr><td>Gumroad</td><td>Discover marketplace sale</td><td>30%</td><td>included</td><td>$0</td><td><a href="https://gumroad.com/pricing" target="_blank" rel="noopener">gumroad.com/pricing</a></td></tr>
+          <tr><td>Payhip</td><td>Free</td><td>5%</td><td>yours (Stripe / PayPal)</td><td>$0</td><td><a href="https://payhip.com/pricing" target="_blank" rel="noopener">payhip.com/pricing</a></td></tr>
+          <tr><td>Payhip</td><td>Plus</td><td>2%</td><td>yours (Stripe / PayPal)</td><td>$29</td><td><a href="https://payhip.com/pricing" target="_blank" rel="noopener">payhip.com/pricing</a></td></tr>
+          <tr><td>Payhip</td><td>Pro</td><td>0%</td><td>yours (Stripe / PayPal)</td><td>$99</td><td><a href="https://payhip.com/pricing" target="_blank" rel="noopener">payhip.com/pricing</a></td></tr>
+          <tr><td>Ko-fi</td><td>Shop (Free / Standard)</td><td>5%</td><td>yours (Stripe / PayPal)</td><td>$0</td><td><a href="https://help.ko-fi.com/hc/en-us/articles/360002506494-Does-Ko-fi-take-a-fee" target="_blank" rel="noopener">help.ko-fi.com</a></td></tr>
+          <tr><td>Ko-fi</td><td>Gold</td><td>0%</td><td>yours (Stripe / PayPal)</td><td>$12</td><td><a href="https://help.ko-fi.com/hc/en-us/articles/360005506873-What-is-Ko-fi-Gold" target="_blank" rel="noopener">help.ko-fi.com</a></td></tr>
+          <tr><td>Lemon Squeezy</td><td>Store</td><td>5% + $0.50</td><td>included</td><td>$0</td><td><a href="https://www.lemonsqueezy.com/pricing" target="_blank" rel="noopener">lemonsqueezy.com/pricing</a></td></tr>
+          <tr><td>Etsy</td><td>Digital download</td><td>$0.20 listing + 6.5%</td><td>3% + $0.25 (US)</td><td>$0</td><td><a href="https://help.etsy.com/hc/en-us/articles/19336274938519-What-are-Payment-Processing-Fees-for-Selling-on-Etsy" target="_blank" rel="noopener">help.etsy.com</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="micro">Etsy processing rates depend on the country of your bank account — the table uses the United States rate (3% + $0.25). South Korea, for example, is 6.5% + $0.30.</p>
+  </div>
+</section>
+
+<section class="faq">
+  <div class="wrap narrow">
+    <h2>Quick answers</h2>
+    <details><summary>Why is Gumroad more expensive at low prices?</summary>
+      <p>Because of the fixed $0.50. On a $5 product that is 10% of the price before the percentage fee is even counted, so the effective fee is about 20%. At $99 the same fee is about 10.5%.</p></details>
+    <details><summary>When does a paid plan pay off?</summary>
+      <p>Payhip Plus ($29/month, 2% instead of 5%) pays off once the 3 points it saves cover $29 — that is $967 in monthly sales. Ko-fi Gold ($12/month, 0% instead of 5%) pays off at $240 in monthly sales. The monthly view above does this arithmetic with your own numbers.</p></details>
+    <details><summary>Do I still need to handle sales tax?</summary>
+      <p>On Gumroad, Lemon Squeezy and Etsy, the platform is the merchant of record and handles sales tax and VAT for you. On Payhip and Ko-fi the sale is yours: Payhip collects and remits EU/UK VAT and US/Canada sales tax for digital goods, but elsewhere it is your responsibility. This page does not calculate tax.</p></details>
+    <details><summary>Is a marketplace cheaper than a store?</summary>
+      <p>Usually not per sale, but you are paying for buyers you would not otherwise reach. Etsy's fees are lower than Gumroad's at $19, yet a shop with zero traffic earns zero. Treat the percentage here as the cost of a sale, not the cost of a business.</p></details>
+    <details><summary>Where do the numbers come from?</summary>
+      <p>Each platform's own pricing page or help centre, read on 15 December 2026 and linked in the fee table above. Processing rates are the US card rates for Stripe and PayPal.</p></details>
+  </div>
+</section>
+
+<section class="shop">
+  <div class="wrap narrow">
+    <h2>We use these platforms ourselves</h2>
+    <p>Pickteller sells small digital tools for people who work for themselves. The same products, on three of the platforms above — a fair way to see the listing side of this page:</p>
+    <ul class="shop-list">
+      <li><a href="https://hjjcreative7.gumroad.com/" target="_blank" rel="noopener">Gumroad shop</a></li>
+      <li><a href="https://payhip.com/Pickteller" target="_blank" rel="noopener">Payhip store</a></li>
+      <li><a href="https://ko-fi.com/pickteller/shop" target="_blank" rel="noopener">Ko-fi shop</a></li>
+    </ul>
+    <p class="micro">No affiliate links: none of the platform links on this page pay us anything.</p>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div>
+      <a class="brand small" href="./"><span class="mark">K</span><span class="word">payout<em>.</em></span></a>
+      <p class="micro">A free tool from <a href="https://pickteller.com/" target="_blank" rel="noopener">Pickteller</a>. No signup, no cookies, no analytics — what you type stays in your browser.</p>
+    </div>
+    <div class="foot-links">
+      <a href="https://tax.pickteller.com/">Korean tax refund clock</a>
+      <a href="https://forms.pickteller.com/">Korean legal forms</a>
+      <a href="https://hjj33776-lgtm.github.io/quote-kit/">Freelance quote kit</a>
+    </div>
+  </div>
+  <p class="micro center">© 2026 Pickteller · Fees checked 15 Dec 2026 · Not financial, tax or legal advice</p>
+</footer>
+
+<script src="assets/app.js"></script>
+</body>
+</html>
