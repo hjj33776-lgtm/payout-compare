@@ -23,7 +23,7 @@
   "url": "https://payout.pickteller.com/",
   "applicationCategory": "BusinessApplication",
   "operatingSystem": "Any",
-  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
   "description": "Estimates the net proceeds of a digital product sale on Gumroad, Payhip, Ko-fi and Etsy, solves the price needed for a target payout, and compares paid plans at a monthly volume."
 }
 </script>
@@ -31,43 +31,51 @@
 <body>
 <a class="skip" href="#calc">Skip to calculator</a>
 
-<header class="top">
-  <div class="wrap top-in">
+<header class="gnav no-print">
+  <div class="wrap gnav-in">
     <a class="brand" href="./" aria-label="payout home">
-      <svg class="mark" viewBox="0 0 40 40" width="30" height="30" aria-hidden="true" focusable="false">
-        <defs><linearGradient id="pyMark" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1A1E25"/><stop offset="1" stop-color="#08090B"/></linearGradient></defs>
+      <svg class="mark" viewBox="0 0 40 40" width="34" height="34" aria-hidden="true" focusable="false">
+        <defs><linearGradient id="pyMark" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#16332A"/><stop offset="1" stop-color="#060A08"/></linearGradient></defs>
         <rect width="40" height="40" rx="11" fill="url(#pyMark)"/>
-        <rect x=".75" y=".75" width="38.5" height="38.5" rx="10.5" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="1.2"/>
-        <path d="M20 9.6v14.2" fill="none" stroke="#6FE3B0" stroke-width="2.4" stroke-linecap="round"/>
-        <path d="M13.6 17.6 20 24l6.4-6.4" fill="none" stroke="#6FE3B0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x=".75" y=".75" width="38.5" height="38.5" rx="10.5" fill="none" stroke="#4FD79E" stroke-opacity=".32" stroke-width="1.2"/>
+        <path d="M20 9.6v14.2" fill="none" stroke="#4FD79E" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M13.6 17.6 20 24l6.4-6.4" fill="none" stroke="#4FD79E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
         <path d="M11.4 27.4h17.2" fill="none" stroke="#F2F5F3" stroke-width="2.4" stroke-linecap="round" stroke-opacity=".85"/>
       </svg>
-      <span class="brand-txt"><span class="word">payout<em>.</em></span><span class="brand-sub">digital product fees</span></span>
+      <span class="brand-txt"><b>payout<em>.</em></b><i>Digital product fees</i></span>
     </a>
-    <nav class="nav" aria-label="Sections">
+    <nav class="gnav-links" aria-label="Sections">
       <a href="#calc">Calculator</a>
       <a href="#target">Target payout</a>
       <a href="#monthly">Monthly</a>
       <a href="#fees">Fee sources</a>
     </nav>
+    <div class="gnav-tools">
+      <span class="trust"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M8 1.8 12.8 4v4c0 3-2 5.3-4.8 6-2.8-.7-4.8-3-4.8-6V4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Nothing sent to a server</span>
+      <button class="btn primary" id="btnPrintTop" type="button" onclick="window.print()">Print · PDF</button>
+    </div>
   </div>
 </header>
 
 <main>
-<section class="hero">
-  <div class="wrap hero-grid">
+<section class="hero no-print">
+  <div class="wrap hero-in">
     <div class="hero-copy">
-      <p class="kicker"><span class="dot" aria-hidden="true"></span>Digital sellers · 2026 fee comparison</p>
-      <h1>Selling a $19 PDF? See what lands in your account <span class="hl">before</span> you list it.</h1>
-      <p class="sub">Four platforms, every fee line by line, the price that pays you what you want, and which plan is cheapest at your monthly volume.</p>
-      <ul class="hero-chips">
-        <li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3.2 8.4 6.3 11.5 12.8 4.9" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>4 platforms, 7 plans</li>
-        <li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3.2 8.4 6.3 11.5 12.8 4.9" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>Every fee line shown</li>
-        <li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3.2 8.4 6.3 11.5 12.8 4.9" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>No signup</li>
-        <li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3.2 8.4 6.3 11.5 12.8 4.9" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>Nothing sent to a server</li>
+      <p class="eyebrow"><i aria-hidden="true"></i>Digital sellers · 2026 fee comparison</p>
+      <h1>Selling a $19 PDF?<br>See what lands<br>in your account <em>before</em>.</h1>
+      <p class="sub">Four platforms, every fee line by line, the price that pays you what you want, and <b>which plan is cheapest at your monthly volume</b>. No spreadsheet, no signup.</p>
+      <ul class="hero-pills">
+        <li><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M3.2 8.4 6.3 11.5 12.8 4.9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>4 platforms, 7 plans</li>
+        <li><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M3.2 8.4 6.3 11.5 12.8 4.9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Every fee line shown</li>
+        <li><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M3.2 8.4 6.3 11.5 12.8 4.9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>No signup</li>
       </ul>
+      <div class="hero-actions">
+        <a class="btn primary" href="#calc">Price my product</a>
+        <a class="btn ghost" href="#fees" style="color:#C9D5D9">See the fee table</a>
+      </div>
       <p class="stamp">Rates checked <b>15 December 2026</b> · USD · US payment accounts</p>
     </div>
+
     <aside class="hero-visual" aria-hidden="true">
       <div class="hv-card">
         <div class="hv-head"><span class="hv-tag">$19 digital download</span><span class="hv-live"><i></i>per sale</span></div>
@@ -81,45 +89,65 @@
       </div>
     </aside>
   </div>
+
+  <div class="hero-strip">
+    <div class="wrap" style="padding:0">
+      <dl>
+        <div><dt>Platforms</dt><dd>4<small>+ 7 plans</small></dd></div>
+        <div><dt>Rates checked</dt><dd>15<small>Dec 2026</small></dd></div>
+        <div><dt>Inputs</dt><dd>1<small>price is enough</small></dd></div>
+        <div><dt>Cost</dt><dd>$0<small>forever</small></dd></div>
+      </dl>
+    </div>
+  </div>
 </section>
 
-<section class="calc" id="calc">
-  <div class="wrap grid">
-    <form class="panel inputs" id="calcForm" autocomplete="off" novalidate>
-      <h2 class="panel-t">Your sale</h2>
+<section class="calc no-print" id="calc">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="sec-eyebrow">Workspace</p>
+        <h2>Your sale</h2>
+        <p>Set the price once. Every platform below recalculates as you type, with its own fee stack — platform cut, card processing, fixed fees and plan cost.</p>
+      </div>
+      <span class="sec-badge">Nothing leaves this tab</span>
+    </div>
 
-      <label class="fld">
-        <span class="lb">List price (USD)</span>
-        <span class="money"><i>$</i><input id="price" data-money type="text" inputmode="decimal" value="19"></span>
-        <small class="hint">The price a buyer sees. A digital file needs no shipping.</small>
-      </label>
+    <form class="control" id="calcForm" autocomplete="off" novalidate>
+      <div class="control-grid">
+        <label class="fld">
+          <span class="lb">List price (USD)</span>
+          <span class="money"><i>$</i><input id="price" data-money type="text" inputmode="decimal" value="19"></span>
+          <small class="hint">The price a buyer sees. A digital file needs no shipping.</small>
+        </label>
 
-      <label class="fld">
-        <span class="lb">Payment processor <span class="tag-s">Payhip · Ko-fi · Gumroad</span></span>
-        <select id="proc">
-          <option value="stripe-us" selected>Stripe, US — 2.9% + $0.30</option>
-          <option value="paypal-us">PayPal, US — 3.49% + $0.49</option>
-        </select>
-        <small class="hint">These platforms pay you through your own Stripe or PayPal account, so that cost is added to their fee. Outside the US your processor publishes a different rate — the arithmetic is the same, only these two numbers change. Lemon Squeezy and Etsy processing are handled separately (see the fee table).</small>
-      </label>
+        <label class="fld">
+          <span class="lb">Payment processor</span>
+          <select id="proc">
+            <option value="stripe-us" selected>Stripe, US — 2.9% + $0.30</option>
+            <option value="paypal-us">PayPal, US — 3.49% + $0.49</option>
+          </select>
+          <small class="hint">Payhip, Ko-fi and Gumroad pay you through your own Stripe or PayPal, so that cost is added to their fee.</small>
+        </label>
 
-      <label class="fld">
-        <span class="lb">Sales per month <span class="tag-s">optional</span></span>
-        <span class="money plain"><input id="units" data-money type="text" inputmode="numeric" value="20"><i class="suffix">sales</i></span>
-        <small class="hint">Used for the monthly view: it decides whether a paid plan beats a free one.</small>
-      </label>
+        <label class="fld">
+          <span class="lb">Sales per month <span class="tag-s">optional</span></span>
+          <span class="money plain"><input id="units" data-money type="text" inputmode="numeric" value="20"><i class="suffix">sales</i></span>
+          <small class="hint">Decides whether a paid plan beats a free one.</small>
+        </label>
 
-      <label class="fld">
-        <span class="lb">Etsy off-site ads <span class="tag-s">optional</span></span>
-        <select id="offsite">
-          <option value="0" selected>Not an ad click (organic)</option>
-          <option value="0.15">Ad click — shop under $10k/yr, 15%</option>
-          <option value="0.12">Ad click — shop over $10k/yr, 12%</option>
-        </select>
-        <small class="hint">Etsy charges this on the order total when a buyer arrives through an Etsy ad, capped at $100 per order.</small>
-      </label>
+        <label class="fld">
+          <span class="lb">Etsy off-site ads <span class="tag-s">optional</span></span>
+          <select id="offsite">
+            <option value="0" selected>Not an ad click (organic)</option>
+            <option value="0.15">Ad click — shop under $10k/yr, 15%</option>
+            <option value="0.12">Ad click — shop over $10k/yr, 12%</option>
+          </select>
+          <small class="hint">Charged on the order total, capped at $100 per order.</small>
+        </label>
+      </div>
 
-      <div class="quick">
+      <div class="control-foot">
         <span class="lb">Try a price</span>
         <div class="chips">
           <button type="button" class="chip" data-quick="5">$5</button>
@@ -128,41 +156,58 @@
           <button type="button" class="chip" data-quick="49">$49</button>
           <button type="button" class="chip" data-quick="99">$99</button>
         </div>
+        <span class="grow"></span>
+        <span class="privacy">No cookies, no analytics, no server call.</span>
       </div>
     </form>
 
-    <aside class="panel results">
-      <div class="res-head">
-        <h2 class="panel-t">Estimated net per sale</h2>
+    <div class="res-band">
+      <div class="res-band-top">
+        <span class="lb">Estimated net per sale</span>
         <span class="badge" id="modeBadge">per $19 sale</span>
       </div>
-      <p class="res-sub" id="verdict">—</p>
-      <div class="plats" id="plats"></div>
-      <p class="micro tight">Platform and processing fees only. Before income tax, refunds, chargebacks, payout fees and currency conversion. A paid plan's monthly fee is counted in the monthly view, not in the per-sale figure.</p>
+      <p id="verdict">—</p>
       <div class="res-foot">
-        <button type="button" class="btn primary block" id="btnShare">Copy this result link</button>
-        <button type="button" class="btn ghost block" id="btnPrint">Print · save PDF</button>
+        <button type="button" class="btn primary" id="btnShare">Copy this result link</button>
+        <button type="button" class="btn" id="btnPrint">Print · save PDF</button>
+        <span class="micro" style="color:#8B9A9F;margin-left:2px">Platform and processing fees only — before income tax, refunds, chargebacks, payout fees and currency conversion.</span>
       </div>
-      <p class="micro tight">Estimates, not a quote. Fees change and regional rates differ — check each platform's fee page before you set a price. Not financial or tax advice.</p>
-    </aside>
+    </div>
+
+    <div class="plats" id="plats"></div>
+
+    <p class="micro" style="margin-top:14px">A paid plan's monthly fee is counted in the monthly view, not in the per-sale figure above. Estimates, not a quote: fees change and regional rates differ — check each platform's fee page before you set a price. Not financial or tax advice.</p>
   </div>
 </section>
 
-<section class="target" id="target">
+<section class="target no-print" id="target">
   <div class="wrap narrow">
-    <h2>Or work backwards: what should I charge?</h2>
-    <p class="lead">Type the amount you want to keep per sale. This is the lowest list price that leaves you that much, rounded up to the cent on each platform.</p>
-    <label class="fld inline">
-      <span class="lb">I want to keep, per sale</span>
-      <span class="money"><i>$</i><input id="targetKeep" data-money type="text" inputmode="decimal" value="15"></span>
-    </label>
+    <div class="sec-head">
+      <div>
+        <p class="sec-eyebrow">Work backwards</p>
+        <h2>What should I charge?</h2>
+        <p>Type the amount you want to keep per sale. This is the lowest list price that leaves you that much, rounded up to the cent on each platform.</p>
+      </div>
+    </div>
+    <div class="target-box">
+      <label class="fld inline">
+        <span class="lb">I want to keep, per sale</span>
+        <span class="money"><i>$</i><input id="targetKeep" data-money type="text" inputmode="decimal" value="15"></span>
+      </label>
+      <p class="fine">Uses the price, processor and Etsy ad setting from above. Cheapest first.</p>
+    </div>
     <div class="target-list" id="targetList"></div>
   </div>
 </section>
 
 <section class="monthly" id="monthly">
   <div class="wrap narrow">
-    <h2>At your monthly volume</h2>
+    <div class="sec-head">
+      <div>
+        <p class="sec-eyebrow">At your volume</p>
+        <h2>Monthly view</h2>
+      </div>
+    </div>
     <p class="lead" id="monthlyLead">—</p>
     <div class="table-wrap">
       <table class="tbl monthly" id="monthlyTable">
@@ -177,7 +222,7 @@
 
 <section class="notes">
   <div class="wrap narrow">
-    <h2>What these numbers include — and what they don't</h2>
+    <div class="sec-head"><div><p class="sec-eyebrow">What counts</p><h2>Included — and what isn't</h2></div></div>
     <div class="cols">
       <div>
         <h3>Included</h3>
@@ -201,11 +246,11 @@
   </div>
 </section>
 
-<section class="fees" id="fees">
+<section class="fees no-print" id="fees">
   <div class="wrap narrow">
-    <h2>The fee table behind this page</h2>
+    <div class="sec-head"><div><p class="sec-eyebrow">Sources</p><h2>The fee table behind this page</h2></div></div>
     <p class="lead">Every rate below was read from the platform's own page on 15 December 2026. If a platform changes a rate, this table is the first thing to correct.</p>
-    <div class="table-wrap">
+    <div class="table-wrap scrollable">
       <table class="tbl fees">
         <thead><tr><th>Platform</th><th>Plan</th><th>Per-sale fee</th><th>Processing</th><th>Monthly</th><th>Source</th></tr></thead>
         <tbody>
@@ -220,14 +265,14 @@
         </tbody>
       </table>
     </div>
-    <p class="micro">Etsy processing depends on the country of your bank account: the United States is 3% + $0.25 and South Korea 6.5% + $0.30, so a $19 Korean-shop sale nets about $16.03 instead of $16.75. Off-site ad orders pay 15% (12% above $10,000 a year), capped at $100 per order.</p>
-    <p class="micro"><b>Not compared:</b> Lemon Squeezy (5% + $0.50) closed to new stores on 16 November 2026 and stops processing on 31 March 2027, so it is not a choice for a new seller. Its successor, Stripe Managed Payments, publishes its own rates.</p>
+    <p class="micro" style="margin-top:12px">Etsy processing depends on the country of your bank account: the United States is 3% + $0.25 and South Korea 6.5% + $0.30, so a $19 Korean-shop sale nets about $16.03 instead of $16.75. Off-site ad orders pay 15% (12% above $10,000 a year), capped at $100 per order.</p>
+    <p class="micro" style="margin-top:8px"><b>Not compared:</b> Lemon Squeezy (5% + $0.50) closed to new stores on 16 November 2026 and stops processing on 31 March 2027, so it is not a choice for a new seller. Its successor, Stripe Managed Payments, publishes its own rates.</p>
   </div>
 </section>
 
 <section class="faq">
   <div class="wrap narrow">
-    <h2>Quick answers</h2>
+    <div class="sec-head"><div><p class="sec-eyebrow">Quick answers</p><h2>Questions sellers ask</h2></div></div>
     <details><summary>Why is Gumroad the most expensive at low prices?</summary>
       <p>Two reasons: the fixed $0.50 and separate card processing. On a $5 product the $0.50 alone is 10% of the price before any percentage is counted, and processing adds about another 9% — the effective fee lands near 29%. At $99 the same fixed parts weigh about a tenth as much.</p></details>
     <details><summary>When does a paid plan pay off?</summary>
@@ -243,10 +288,10 @@
   </div>
 </section>
 
-<section class="shop">
+<section class="shop no-print">
   <div class="wrap narrow">
-    <h2>We use these platforms ourselves</h2>
-    <p>Pickteller sells small digital tools for people who work for themselves. The same products, on three of the platforms above — a fair way to see the listing side of this page:</p>
+    <div class="sec-head"><div><p class="sec-eyebrow">Dogfooding</p><h2>We use these platforms ourselves</h2></div></div>
+    <p class="lead">Pickteller sells small digital tools for people who work for themselves. The same products, on three of the platforms above — a fair way to see the listing side of this page:</p>
     <ul class="shop-list">
       <li><a href="https://hjjcreative7.gumroad.com/" target="_blank" rel="noopener">Gumroad shop</a></li>
       <li><a href="https://payhip.com/Pickteller" target="_blank" rel="noopener">Payhip store</a></li>
@@ -258,22 +303,22 @@
 
 <section class="updates">
   <div class="wrap narrow">
-    <h2>Checked and changed</h2>
+    <div class="sec-head"><div><p class="sec-eyebrow">Changelog</p><h2>Checked and changed</h2></div></div>
     <ul class="upd">
-      <li><b>15 Dec 2026</b> — first release. Gumroad direct sales corrected to add card processing (it is not included in the 10% + $0.50), Etsy off-site ad fee capped at $100 per order, Payhip Pro added, Lemon Squeezy dropped because it stopped taking new stores on 16 November 2026.</li>
+      <li><b>15 Dec 2026</b><span>first release. Gumroad direct sales corrected to add card processing (it is not included in the 10% + $0.50), Etsy off-site ad fee capped at $100 per order, Payhip Pro added, Lemon Squeezy dropped because it stopped taking new stores on 16 November 2026.</span></li>
     </ul>
   </div>
 </section>
 </main>
 
-<footer class="foot">
+<footer class="foot no-print">
   <div class="wrap">
     <div class="foot-in">
       <div class="foot-head">
         <a class="labs" href="https://pickteller.com/" target="_blank" rel="noopener">
-          <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true">
-            <rect width="32" height="32" rx="9" fill="#ffffff" fill-opacity=".08"/>
-            <path d="M10 22V10h7.2a4 4 0 0 1 0 8H13" fill="none" stroke="#6FE3B0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true">
+            <rect width="32" height="32" rx="9" fill="#ffffff" fill-opacity=".07"/>
+            <path d="M10 22V10h7.2a4 4 0 0 1 0 8H13" fill="none" stroke="#4FD79E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
           <span><b>Pickteller Labs</b><i>Small tools for people who work for themselves</i></span>
         </a>
