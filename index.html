@@ -13,7 +13,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Digital product payout calculator — 2026">
 <meta name="twitter:description" content="See the estimated net on 4 platforms, line by line. Free, no signup, nothing sent to a server.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23191b1f'/%3E%3Ctext x='16' y='23' font-size='18' font-family='system-ui' font-weight='700' fill='%23fff' text-anchor='middle'%3EK%3C/text%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <link rel="stylesheet" href="assets/app.css">
 <script type="application/ld+json">
 {
@@ -33,8 +33,18 @@
 
 <header class="top">
   <div class="wrap top-in">
-    <a class="brand" href="./"><span class="mark">K</span><span class="word">payout<em>.</em></span></a>
-    <nav class="nav">
+    <a class="brand" href="./" aria-label="payout home">
+      <svg class="mark" viewBox="0 0 40 40" width="30" height="30" aria-hidden="true" focusable="false">
+        <defs><linearGradient id="pyMark" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1A1E25"/><stop offset="1" stop-color="#08090B"/></linearGradient></defs>
+        <rect width="40" height="40" rx="11" fill="url(#pyMark)"/>
+        <rect x=".75" y=".75" width="38.5" height="38.5" rx="10.5" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="1.2"/>
+        <path d="M20 9.6v14.2" fill="none" stroke="#6FE3B0" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M13.6 17.6 20 24l6.4-6.4" fill="none" stroke="#6FE3B0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M11.4 27.4h17.2" fill="none" stroke="#F2F5F3" stroke-width="2.4" stroke-linecap="round" stroke-opacity=".85"/>
+      </svg>
+      <span class="brand-txt"><span class="word">payout<em>.</em></span><span class="brand-sub">digital product fees</span></span>
+    </a>
+    <nav class="nav" aria-label="Sections">
       <a href="#calc">Calculator</a>
       <a href="#target">Target payout</a>
       <a href="#monthly">Monthly</a>
@@ -45,10 +55,31 @@
 
 <main>
 <section class="hero">
-  <div class="wrap narrow">
-    <h1>Selling a $19 PDF? See what lands in your account <span class="hl">before</span> you list it.</h1>
-    <p class="sub">Four platforms, every fee line by line, the price that pays you what you want, and which plan is cheapest at your monthly volume. No signup, nothing leaves your browser.</p>
-    <p class="stamp">Rates checked <b>15 December 2026</b> · USD · US payment accounts</p>
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="kicker"><span class="dot" aria-hidden="true"></span>Digital sellers · 2026 fee comparison</p>
+      <h1>Selling a $19 PDF? See what lands in your account <span class="hl">before</span> you list it.</h1>
+      <p class="sub">Four platforms, every fee line by line, the price that pays you what you want, and which plan is cheapest at your monthly volume.</p>
+      <ul class="hero-chips">
+        <li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3.2 8.4 6.3 11.5 12.8 4.9" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>4 platforms, 7 plans</li>
+        <li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3.2 8.4 6.3 11.5 12.8 4.9" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>Every fee line shown</li>
+        <li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3.2 8.4 6.3 11.5 12.8 4.9" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>No signup</li>
+        <li><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3.2 8.4 6.3 11.5 12.8 4.9" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>Nothing sent to a server</li>
+      </ul>
+      <p class="stamp">Rates checked <b>15 December 2026</b> · USD · US payment accounts</p>
+    </div>
+    <aside class="hero-visual" aria-hidden="true">
+      <div class="hv-card">
+        <div class="hv-head"><span class="hv-tag">$19 digital download</span><span class="hv-live"><i></i>per sale</span></div>
+        <ul class="hv-list">
+          <li class="is-best"><span class="hv-name"><span>Payhip Pro<b class="hv-best">best</b></span><em>0% + processing</em></span><span class="hv-amt">$18.15</span><span class="hv-bar"><i style="width:100%"></i></span></li>
+          <li><span class="hv-name"><span>Ko-fi Gold</span><em>0% + processing</em></span><span class="hv-amt">$18.15</span><span class="hv-bar"><i style="width:100%"></i></span></li>
+          <li><span class="hv-name"><span>Payhip Free</span><em>5% + processing</em></span><span class="hv-amt">$17.20</span><span class="hv-bar"><i style="width:94.8%"></i></span></li>
+          <li><span class="hv-name"><span>Gumroad</span><em>10% + $0.50 + processing</em></span><span class="hv-amt">$15.75</span><span class="hv-bar"><i style="width:86.8%"></i></span></li>
+        </ul>
+        <p class="hv-foot">Platform and processing fees only · <b>before income tax</b></p>
+      </div>
+    </aside>
   </div>
 </section>
 
@@ -236,19 +267,46 @@
 </main>
 
 <footer class="foot">
-  <div class="wrap foot-in">
-    <div>
-      <a class="brand small" href="./"><span class="mark">K</span><span class="word">payout<em>.</em></span></a>
-      <p class="micro">A free tool from <a href="https://pickteller.com/" target="_blank" rel="noopener">Pickteller</a>. No signup, no cookies, no analytics — what you type stays in your browser.</p>
-    </div>
-    <div class="foot-links">
-      <a href="https://tax.pickteller.com/">Korean tax refund clock</a>
-      <a href="https://forms.pickteller.com/">Korean legal forms</a>
-      <a href="https://quote.pickteller.com/">Freelance quote kit</a>
-      <a href="https://seller.pickteller.com/">Korean seller fee calculator</a>
+  <div class="wrap">
+    <div class="foot-in">
+      <div class="foot-head">
+        <a class="labs" href="https://pickteller.com/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true">
+            <rect width="32" height="32" rx="9" fill="#ffffff" fill-opacity=".08"/>
+            <path d="M10 22V10h7.2a4 4 0 0 1 0 8H13" fill="none" stroke="#6FE3B0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span><b>Pickteller Labs</b><i>Small tools for people who work for themselves</i></span>
+        </a>
+        <p class="foot-legal"><b>payout.</b> A free tool from Pickteller. No signup, no cookies, no analytics — what you type stays in your browser.</p>
+      </div>
+      <nav class="pf-family" aria-label="Pickteller tools">
+        <a class="pf-tool" href="https://tax.pickteller.com/">
+          <span class="pf-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><circle cx="12" cy="12" r="8.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 7.4V12l3.4 2.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
+          <span class="pf-txt"><b>TaxClock</b><i>Korean year-end tax refund</i></span>
+        </a>
+        <a class="pf-tool" href="https://forms.pickteller.com/">
+          <span class="pf-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M6.4 3.6h7.2l4 4v12.8H6.4z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9.4 12h5.2M9.4 15.4h3.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
+          <span class="pf-txt"><b>1-minute forms</b><i>Korean legal letters &amp; contracts</i></span>
+        </a>
+        <a class="pf-tool" href="https://quote.pickteller.com/">
+          <span class="pf-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M9.6 6.4C7 7.6 5.6 9.8 5.6 12.4v5.2h5.2v-5.2H8.2c0-1.6.8-2.9 2.4-3.6zM18 6.4c-2.6 1.2-4 3.4-4 6v5.2h5.2v-5.2h-2.6c0-1.6.8-2.9 2.4-3.6z" fill="currentColor"/></svg></span>
+          <span class="pf-txt"><b>Quote &amp; Scope</b><i>Freelance quote &amp; invoice</i></span>
+        </a>
+        <a class="pf-tool is-here" href="https://payout.pickteller.com/" aria-current="page">
+          <span class="pf-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M12 4.4v10.2M8.2 11l3.8 3.8L15.8 11" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 17.4h14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
+          <span class="pf-txt"><b>Payout</b><i>Digital product payout compare</i></span>
+        </a>
+        <a class="pf-tool" href="https://seller.pickteller.com/">
+          <span class="pf-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M12.7 4.2h5.4a1.7 1.7 0 0 1 1.7 1.7v5.4a1.7 1.7 0 0 1-.5 1.2l-6.4 6.4a1.7 1.7 0 0 1-2.4 0l-4.8-4.8a1.7 1.7 0 0 1 0-2.4l6-6a1.7 1.7 0 0 1 1-.5Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="15.6" cy="8.4" r="1.3" fill="currentColor"/></svg></span>
+          <span class="pf-txt"><b>seller.</b><i>Korean marketplace fees</i></span>
+        </a>
+      </nav>
+      <div class="foot-base">
+        <span>© 2026 Pickteller · Rates checked 15 Dec 2026 · Not financial, tax or legal advice</span>
+        <span>Not affiliated with any platform named on this page · No affiliate links</span>
+      </div>
     </div>
   </div>
-  <p class="micro center">© 2026 Pickteller · Rates checked 15 Dec 2026 · Not financial, tax or legal advice</p>
 </footer>
 
 <script src="assets/app.js"></script>
